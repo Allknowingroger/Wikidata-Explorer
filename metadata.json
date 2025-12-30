@@ -1,0 +1,5 @@
+{
+  "name": "Wikidata Explorer",
+  "description": "Explore Wikidata entities and ask an AI assistant about them.",
+  "requestFramePermissions": []
+}

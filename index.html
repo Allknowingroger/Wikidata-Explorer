@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wikidata Explorer | Knowledge Graph Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0",
+      "marked": "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="header-banner">
+    <h1>Wikidata Explorer</h1>
+    <p>Discover structured data across the universe</p>
+  </header>
+
+  <section class="search-container">
+    <form id="searchForm">
+      <input type="text" id="searchInput" placeholder="Search for people, places, things..." required autofocus>
+      <button type="submit" id="searchButton">Search</button>
+    </form>
+  </section>
+
+  <main id="app-container">
+    <div id="results-view">
+      <div id="results"></div>
+      <div id="pagination">
+        <button id="prevButton" disabled>← Previous</button>
+        <button id="nextButton" disabled>Next →</button>
+      </div>
+    </div>
+
+    <aside class="chat-panel">
+      <h2 class="chat-header">Assistant</h2>
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form" style="padding: 1rem; border-top: 1px solid var(--slate-200); display: flex; gap: 0.5rem;">
+        <input id="chatInput" style="flex: 1; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid var(--slate-200); outline: none;" placeholder="Ask me anything..." required>
+        <button type="submit" style="background: var(--primary); color: white; border: none; padding: 0 1rem; border-radius: 0.5rem; cursor: pointer;">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <div id="entityModal">
+    <div class="modal-content">
+      <button id="closeModal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="index.tsx"></script>
+</body>
+</html>
